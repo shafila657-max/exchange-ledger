@@ -784,6 +784,45 @@ function seed() {
     P('saudi_agent', 'Naseer (Dammam)', '+966 50 000 0103'), P('saudi_agent', 'Haris (Riyadh)', '+966 50 000 0104'), P('saudi_agent', 'Salim (Makkah)', '+966 50 000 0105'),
     // a real customer account, as kept in the operator's books
     A.saveParty({type: 'saudi_agent', name: 'Rayees', phone: '+966 50 000 0106', openingAmount: 14595.395, openingSide: 'Dr', openingDate: '2026-10-30'})];
+  const SEED_CUSTOMERS = [
+    ['ABBAS', -13], ['ADRU', 262], ['AFSAL', 403], ['AJMAL PACHAKKARI', 655], ['AMBU', 1466],
+    ['ANEES PETROMIN', 91], ['ANWAR KADA', 1557], ['ARIF KDY', 391], ['ASEES MANIPURAM', 640],
+    ['ASHRAF BUS', 3374], ['ASHRAF KOLTHAKKARA', 2359], ['BAIJU ROOM', 46], ['BASHEER KANNAMPOTTY', 1490],
+    ['BASHEER KATHIYOD', 96], ['BASHEER RUMA', 675], ['BAVAKKA', 0], ['BAVAKAKKA OLD', 918],
+    ['BIJU CO', 3309], ['CHEETING CHEMMAD', 3860], ['CHEETING CHEMMAD', 3860], ['DINESHAN OLD', 30],
+    ['EXPENCE IQAMA', 1000], ['EXPENCE LICENCE', 100], ['EXPENCE TICKET', 900], ['FAHIM', 2099],
+    ['FAHIM OLD', 61], ['FAISAL HOTEL', 360], ['FAVAS ALIYA', 561], ['FAYIS SR OLD', 500],
+    ['GAFOOR KUYYOLY OLD', 176], ['GAFOOR OMASSERY', 1458], ['HAMEED', 155], ['HAMEED OLD', 30],
+    ['HAMID KDY', 677], ['HARIS AVILORA', 102], ['HARIS KULATHAKKARA', 1965], ['HARIS OMASSERY', 3232.5],
+    ['HARIS OMASSERY MISTAKE', 2500], ['HIDHAYATH PUTHOOR', 788], ['HINDI SELF', 122], ['HOTEL THADI', 194],
+    ['IBRAHIM HAMSA', 585], ['IBRAHIM KADA', 520], ['JALEEL MDR', 0], ['ISMAIL', 52166.025],
+    ['JABBAR MANGAD', 1000], ['JAZI CO', 1], ['KABEER KADA', 1564], ['KATHARAMMAL KADA', 0],
+    ['KDMF OLD', 54], ['KHAN OLD', 245], ['KRISHNAN MON', 30], ['KURUVI', 214],
+    ['KUTTAN ARABI', 238], ['KUTTAN DINESHAN', 1560], ['KUTTYKKA OLD', 446], ['KUVI', 30],
+    ['LATHEEF', 9139.484], ['LULU ABID', 12532.76], ['MALABAR KITCHEN', 8], ['MANIKANDAM', 482],
+    ['MANSOOR DANA', 447], ['MARAKKARKAKKA', 4173], ['MARAKKU', 190], ['MARRIOT', 75],
+    ['MUHAMMED ALI SULI', 1604], ['MUJEEB MANGAD', 346], ['MUNEER VENNAKODE', 3860], ['MUNEER MUNDUPARA', 62],
+    ['MUSTHAFA BAVA', 50], ['NASAR', 2], ['NASEEM FROZEN', 675], ['NOUFAL CITYFLOWER', 32],
+    ['NOUFAL PGM', 546], ['NOUFIR ASLY', 0], ['NOUFIR CO', 0], ['PARANOOR', -527.97],
+    ['PARK OLD', 1015], ['RAEES', 10975.76], ['RAEES MISTAKE', 374], ['RAFEEQUE MUNDUPARA', 857],
+    ['RAFEEQUE OIL', 389], ['RAHUL SULI', 63.9], ['THANGAL KULATHAKKARA', 0], ['RAJESH', 2000],
+    ['RAJU', 0], ['RAJU OLD', 72], ['RANIYA', 441], ['RASAK MANGAD', 2865],
+    ['RASHEED ALIYA', 18], ['RASHI MANIPURAM', 2.5], ['RICHI', 12693], ['RIJAS', 0],
+    ['RIYAS MUROOJ', 36952.135], ['RIYAS PERAMBRA', 4901], ['ROOM RENT', 750], ['SABITH', 969.12],
+    ['SADIQ ROOM', 0], ['SAFU CO SIRAJ', 128], ['SAFU FUND', 2906], ['SAFWAN CO SHAFI', 4042],
+    ['SAFWAN STAFF', 2921], ['SAHIM', 435], ['SAIFUKKA KADA', 982], ['SAINU MANGAD', 83],
+    ['SALEEMKA', 105], ['SALIF', 1059], ['SALIH HAMSA', 140], ['SANTHOSH KRISHNA', 0],
+    ['SANTHOSH NESTO', 4], ['SAVAD PUTHOOR', 1700], ['SCRATCH NOTES', 338], ['SELF FAYIS', 525],
+    ['SHABEER USTHAD', 264], ['SHAJAHAN KOODARANJI', 2507], ['SHALU CO RICHI', 7170], ['SHAMEER PUTHOOR', 278],
+    ['SHAMEER ROOM', 495], ['SHAMSU MANIPURAM', 326], ['SHASHI BARBER', 685], ['SHINI MUKKAM', 222],
+    ['SIRAJ BARBER', 80], ['SIYALY AZEEZIYA', 1747], ['SOFTWEAR EXP', 190], ['SUBEESH LABAN', 17779.19],
+    ['SUHAIL MUTHU', 22525.71], ['SUMI PAINT', 0], ['THABSHEER HAMSA', 0], ['UMMER ROOM', 3101],
+    ['UNNI HAMSA', 215], ['USMAN HOTEL', 0], ['VAVAYI', 9640], ['VAVAYI OLD', 1016],
+    ['VENNAKODE', 85], ['VIJAYAN', 14], ['YOUSUFKKA', 7141], ['ZEENATH', 0],
+  ];
+  for (const [name, amt] of SEED_CUSTOMERS) {
+    A.saveParty({type: 'saudi_agent', name, phone: '', openingAmount: Math.abs(amt), openingSide: amt < 0 ? 'Cr' : 'Dr', openingDate: '2026-10-30'});
+  }
   const sc = P('saudi_collector', 'Faisal – Saudi Collector', '+966 55 000 0201');
   const dc = P('dubai_collector', 'Ashraf – Dubai Collector', '+971 50 000 0301');
   const op = P('operator', 'Operator – Own Cash', '');
@@ -1204,7 +1243,7 @@ function pageParties() {
   const cur = BAL_LABEL[t];
   return `
   <div class="head"><div><h1>Parties &amp; Ledgers</h1><div class="muted small">Profiles and running balances for everyone in the chain</div></div>
-    <button class="btn pri" data-act="editParty" data-type="${t}">+ Add ${PT1[t]}</button></div>
+    <div class="row"><button class="btn" data-act="importParties" data-type="${t}">Import PDF / CSV</button><button class="btn pri" data-act="editParty" data-type="${t}">+ Add ${PT1[t]}</button></div></div>
   <div class="tabs">${Object.keys(PT).map(k => `<a href="#" data-act="partyTab" data-tab="${k}" class="${k === t ? 'on' : ''}">${PT[k]} <span class="muted">${partiesOf(k, true).length}</span></a>`).join('')}</div>
   <div class="card"><div class="tw"><table><thead><tr><th>Name</th><th>Phone</th>${t === 'distributor' ? '<th>Region</th>' : ''}<th class="num">${cur[1]}</th><th></th></tr></thead><tbody>
   ${list.map(p => { const b = bal[p.id] || {SAR: 0, AED: 0, INR: 0};
@@ -1547,6 +1586,61 @@ async function loadPdf() {
   if (!window.jspdf.jsPDF.API.autoTable) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
   return window.jspdf.jsPDF;
 }
+async function loadPdfJs() {
+  if (!window.pdfjsLib) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return window.pdfjsLib;
+}
+async function extractPdfLines(file) {
+  const lib = await loadPdfJs();
+  const pdf = await lib.getDocument({data: await file.arrayBuffer()}).promise;
+  const lines = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const tc = await (await pdf.getPage(p)).getTextContent();
+    const rows = [];
+    for (const it of tc.items) {
+      const s = it.str.trim(); if (!s) continue;
+      const x = it.transform[4], y = it.transform[5];
+      let r = rows.find(row => Math.abs(row.y - y) < 3.5);
+      if (!r) { r = {y, cells: []}; rows.push(r); }
+      r.cells.push({x, s});
+    }
+    rows.sort((a, b) => b.y - a.y);
+    for (const r of rows) { r.cells.sort((a, b) => a.x - b.x); lines.push(r.cells.map(c => c.s).join(' ')); }
+  }
+  return lines;
+}
+function parsePartyImportLines(rawLines) {
+  const out = [];
+  for (const raw of rawLines) {
+    let line = raw.trim(); if (!line) continue;
+    if (/^(sr\s*no|s\.?\s*no|sl\s*no|name\b|customer\b)/i.test(line)) continue;
+    // CSV / TSV support: "NAME,AMOUNT" or "SR,NAME,AMOUNT"
+    if (line.includes(',') || line.includes('\t')) {
+      const cols = line.split(line.includes('\t') ? '\t' : ',').map(c => c.replace(/^["']|["']$/g, '').trim());
+      let name = '', amtStr = '';
+      if (cols.length >= 3 && /^\d+$/.test(cols[0])) { name = cols[1]; amtStr = cols[2]; }
+      else { name = cols[0]; amtStr = cols[1] ?? ''; }
+      if (!name || /^(name|customer)$/i.test(name)) continue;
+      const amt = amtStr === '' ? 0 : parseFloat(amtStr.replace(/,/g, ''));
+      out.push({name, amount: isNaN(amt) ? 0 : R3(amt)});
+      continue;
+    }
+    // Pure number line (e.g. grand total at bottom of PDF) -> skip
+    if (/^-?\d+(?:,\d{3})*(?:\.\d+)?$/.test(line)) continue;
+    // Strip optional leading serial number
+    line = line.replace(/^\d+\s+/, '').trim();
+    if (!line) continue;
+    const m = line.match(/^(.*?)\s+(-?\d+(?:,\d{3})*(?:\.\d+)?)$/);
+    if (m) {
+      const name = m[1].trim(), amt = parseFloat(m[2].replace(/,/g, ''));
+      if (name && !isNaN(amt)) { out.push({name, amount: R3(amt)}); continue; }
+    }
+    // Line with no amount (blank amount cell -> 0)
+    out.push({name: line, amount: 0});
+  }
+  return out;
+}
 
 /* ============================ events ============================ */
 const ACT = {
@@ -1632,6 +1726,58 @@ const ACT = {
       <label class="f full">Notes<textarea name="notes">${esc(p.notes || '')}</textarea></label>
       ${p.id ? `<label class="row small"><input type="checkbox" name="active" ${p.active ? 'checked' : ''} style="width:auto"> Active</label>` : ''}</div></form>`,
       `<button class="btn" data-act="closeModal">Cancel</button><button class="btn pri" form="partyForm">Save</button>`);
+  },
+  importParties(el) {
+    const type = el.dataset.type || 'saudi_agent';
+    const cur = OPEN_CUR[type];
+    let parsed = [];
+    openModal(`Import ${PT[type]} (PDF / CSV)`, `<div class="fg">
+      <label class="f">Upload PDF or CSV file<input type="file" id="imp-file" accept=".pdf,.csv,.txt"></label>
+      <label class="f">Opening balance date<input type="date" id="imp-date" value="${todayStr()}"></label>
+      <label class="f full">Or paste rows (one per line: <code>NAME AMOUNT</code> or <code>NAME,AMOUNT</code>)<textarea id="imp-text" rows="4" placeholder="ABBAS -13&#10;ADRU 262&#10;ISMAIL 52166.025"></textarea></label>
+      <label class="row small full"><input type="checkbox" id="imp-update" checked style="width:auto"> Update existing ${PT1[type].toLowerCase()} if name matches</label>
+      <div class="full small muted">Positive amount = <b>Dr (owes you)</b> · Negative amount (<code>-</code>) = <b>Cr (you owe)</b></div>
+      <div class="full" id="imp-preview"><div class="empty small">Choose a PDF/CSV file or paste rows above to preview</div></div>
+    </div>`, `<button class="btn" data-act="closeModal">Cancel</button><button class="btn pri" id="imp-go" disabled>Import 0</button>`, 'wide');
+    const pvEl = document.getElementById('imp-preview'), goBtn = document.getElementById('imp-go');
+    const renderPv = rows => {
+      parsed = rows;
+      goBtn.disabled = !rows.length;
+      goBtn.textContent = `Import ${rows.length}`;
+      if (!rows.length) { pvEl.innerHTML = '<div class="empty small">No valid rows found</div>'; return; }
+      const net = R3(rows.reduce((s, r) => s + r.amount, 0));
+      pvEl.innerHTML = `<div class="row small" style="justify-content:space-between;margin-bottom:6px"><span><b>${rows.length}</b> ${PT[type].toLowerCase()} ready</span><span>Net total: <b>${cur} ${drcr(net)}</b></span></div>
+        <div class="tw" style="max-height:240px;overflow:auto"><table><thead><tr><th>#</th><th>Name</th><th class="num">Amount (${cur})</th><th>Side</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td class="num">${f3(Math.abs(r.amount))}</td><td>${r.amount < 0 ? '<span class="neg">Cr · you owe</span>' : r.amount > 0 ? '<span class="pos">Dr · owes you</span>' : '<span class="muted">Zero</span>'}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    };
+    document.getElementById('imp-file').addEventListener('change', async e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      try {
+        if (/\.pdf$/i.test(file.name)) {
+          pvEl.innerHTML = '<div class="empty small">Reading PDF…</div>';
+          renderPv(parsePartyImportLines(await extractPdfLines(file)));
+        } else {
+          const text = await file.text();
+          document.getElementById('imp-text').value = text;
+          renderPv(parsePartyImportLines(text.split(/\r?\n/)));
+        }
+      } catch (err) { toast('Could not read PDF: ' + err.message, true); pvEl.innerHTML = '<div class="empty small neg">Failed to read PDF — try pasting or uploading CSV</div>'; }
+    });
+    document.getElementById('imp-text').addEventListener('input', e => renderPv(parsePartyImportLines(e.target.value.split(/\r?\n/))));
+    goBtn.addEventListener('click', () => run(() => {
+      const date = document.getElementById('imp-date').value || todayStr();
+      const upd = document.getElementById('imp-update').checked;
+      let added = 0, updated = 0;
+      for (const r of parsed) {
+        const existing = upd ? S.parties.find(p => p.type === type && p.name.toLowerCase() === r.name.toLowerCase()) : null;
+        A.saveParty({id: existing?.id, type, name: r.name, phone: existing?.phone || '', regionId: existing?.regionId, notes: existing?.notes || '', active: existing ? existing.active : true,
+          openingAmount: Math.abs(r.amount), openingSide: r.amount < 0 ? 'Cr' : 'Dr', openingDate: date});
+        if (existing) updated++; else added++;
+      }
+      UI.partyTab = type;
+      toast(`Imported ${added} new${updated ? `, updated ${updated}` : ''}`);
+    }));
   },
   receipt(el) {
     const r = el.dataset.id ? S.receipts.find(x => x.id === el.dataset.id) : null, pid = r ? r.partyId : el.dataset.party;
